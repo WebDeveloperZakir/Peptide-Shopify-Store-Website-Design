@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PurePeptide - Premium Peptide Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #1a535c;
+            --secondary-color: #4ecdc4;
+            --accent-color: #ff6b6b;
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+            --light-text: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        /* Logo Styles */
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Header Styles */
+        .header-top {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .main-header {
+            background-color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .nav-menu a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header-actions a {
+            color: var(--dark-text);
+            font-size: 20px;
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .cta-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #13353c;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(26, 83, 92, 0.8), rgba(26, 83, 92, 0.8)), url('https://picsum.photos/seed/peptide-lab/1920/600.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-cta {
+            background-color: white;
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .hero-cta:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background-color: var(--light-bg);
+            padding: 30px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-tag {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .filter-tag:hover, .filter-tag.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Product Grid */
+        .products-section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary-color);
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100% - 250px);
+        }
+        
+        .product-category {
+            color: var(--secondary-color);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+        
+        .product-description {
+            color: var(--light-text);
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .add-to-cart {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            flex: 1;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #13353c;
+        }
+        
+        .quick-view {
+            background-color: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-view:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            height: 100%;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .author-info h4 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .author-info p {
+            margin: 0;
+            color: var(--light-text);
+            font-size: 14px;
+        }
+        
+        .rating {
+            color: #ffc107;
+            margin-bottom: 15px;
+        }
+        
+        /* About Section */
+        .about-section {
+            padding: 80px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--light-text);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 30px;
+        }
+        
+        .value-card h4 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .value-card p {
+            color: var(--light-text);
+        }
+        
+        .team-section {
+            margin-top: 80px;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .team-member img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 5px solid var(--light-bg);
+        }
+        
+        .team-member h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .team-member p {
+            color: var(--secondary-color);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        
+        .team-member .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .team-member .social-links a {
+            color: var(--light-text);
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        .team-member .social-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Research Section */
+        .research-section {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+        
+        .research-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .research-tab {
+            background: none;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--light-text);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .research-tab.active {
+            color: var(--primary-color);
+        }
+        
+        .research-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .research-content {
+            display: none;
+        }
+        
+        .research-content.active {
+            display: block;
+        }
+        
+        .research-article {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            transition: transform 0.3s;
+        }
+        
+        .research-article:hover {
+            transform: translateY(-5px);
+        }
+        
+        .research-image {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .research-text {
+            padding: 30px;
+            flex: 1;
+        }
+        
+        .research-text h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .research-text p {
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+        
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.3s;
+        }
+        
+        .read-more:hover {
+            gap: 10px;
+        }
+        
+        .research-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .highlight-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .highlight-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 24px;
+        }
+        
+        .highlight-card h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .highlight-card p {
+            color: var(--light-text);
+            font-size: 14px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .cta-button-large {
+            background-color: white;
+            color: var(--primary-color);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cta-button-large:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+        }
+        
+        .contact-info {
+            background-color: var(--light-bg);
+            padding: 40px;
+            border-radius: 8px;
+            height: 100%;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+        
+        .contact-icon {
+            background-color: var(--primary-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        
+        .contact-text h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .contact-text p {
+            color: var(--light-text);
+            margin: 0;
+        }
+        
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .submit-button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-button:hover {
+            background-color: #13353c;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #212529;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--secondary-color), white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+            padding-top: 30px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .research-highlights {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-actions {
+                gap: 10px;
+            }
+            
+            .hero-title {
+                font-size: 28px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .cta-title {
+                font-size: 28px;
+            }
+            
+            .filter-options {
+                justify-content: center;
+            }
+            
+            .contact-info, .contact-form {
+                margin-bottom: 30px;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .research-article {
+                flex-direction: column;
+            }
+            
+            .research-image {
+                width: 100%;
+                height: 200px;
+            }
+            
+            .research-highlights {
+                grid-template-columns: 1fr;
+            }
+            
+            .research-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .research-tab {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Top Bar -->
+    <div class="header-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <span><i class="bi bi-truck"></i> Free shipping on orders over $100</span>
+                </div>
+                <div class="col-md-6 text-end">
+                    <span><i class="bi bi-telephone"></i> 1-800-PEPTIDE | <i class="bi bi-envelope"></i> support@purepeptide.com</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-3">
+                    <a href="#" class="logo-container">
+                        <div class="logo-icon">PP</div>
+                        <div class="logo-text">PurePeptide</div>
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <ul class="nav-menu justify-content-center">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Research</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <div class="header-actions justify-content-end">
+                        <a href="#"><i class="bi bi-search"></i></a>
+                        <a href="#"><i class="bi bi-person"></i></a>
+                        <a href="#">
+                            <i class="bi bi-cart3"></i>
+                            <span class="cart-count">2</span>
+                        </a>
+                        <button class="cta-button">Affiliate Program</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section style="height: 550px;" class="hero-section">
+        <div class="container">
+            <br><br>
+            <h1 class="hero-title">Premium Peptide Solutions for Research</h1>
+            <p class="hero-subtitle">Discover our scientifically-formulated peptide products with proven purity and efficacy for your research needs.</p>
+            <button class="hero-cta">Shop All Products</button>
+        </div>
+    </section>
+    
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h3 class="filter-title">Filter by Purpose</h3>
+                    <div class="filter-options">
+                        <div class="filter-tag active">All</div>
+                        <div class="filter-tag">Muscle Growth</div>
+                        <div class="filter-tag">Fat Loss</div>
+                        <div class="filter-tag">Anti-Aging</div>
+                        <div class="filter-tag">Recovery</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="filter-title">Filter by Strength</h3>
+                    <div class="filter-options">
+                        <div class="filter-tag active">All</div>
+                        <div class="filter-tag">5mg</div>
+                        <div class="filter-tag">10mg</div>
+                        <div class="filter-tag">15mg</div>
+                        <div class="filter-tag">20mg+</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="filter-title">Filter by Form</h3>
+                    <div class="filter-options">
+                        <div class="filter-tag active">All</div>
+                        <div class="filter-tag">Injectable</div>
+                        <div class="filter-tag">Oral</div>
+                        <div class="filter-tag">Nasal Spray</div>
+                        <div class="filter-tag">Cream</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="filter-title">Sort By</h3>
+                    <div class="filter-options">
+                        <div class="filter-tag active">Featured</div>
+                        <div class="filter-tag">Price: Low to High</div>
+                        <div class="filter-tag">Price: High to Low</div>
+                        <div class="filter-tag">Newest</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container">
+            <h2 class="section-title">About PurePeptide</h2>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://www.bachem.com/wp-content/uploads/2023/11/Future-of-one-tag-liquid-phase-oligo-synthesis-500x333.jpg" alt="Our Research Facility">
+                </div>
+                <div class="about-text">
+                    <h3>Pioneering Peptide Research Since 2015</h3>
+                    <p>PurePeptide was founded with a simple mission: to provide researchers and medical professionals with the highest quality peptide compounds for scientific advancement. Our state-of-the-art facility in California's biotech hub houses some of the most advanced peptide synthesis equipment in the industry.</p>
+                    <p>Our team of dedicated scientists and researchers work tirelessly to ensure every product meets our stringent quality standards. We believe that breakthrough research begins with premium materials, which is why we've invested heavily in our purification and testing processes.</p>
+                    <p>Today, PurePeptide is trusted by over 10,000 research institutions and medical professionals worldwide who rely on our compounds for their critical studies and clinical applications.</p>
+                </div>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="bi bi-award"></i>
+                    </div>
+                    <h4>Quality Assurance</h4>
+                    <p>Every batch undergoes rigorous third-party testing to ensure 99%+ purity and consistency.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <h4>Scientific Integrity</h4>
+                    <p>We adhere to the highest ethical standards in research and product development.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+                    <h4>Innovation</h4>
+                    <p>Continuously advancing peptide synthesis techniques for better efficacy and stability.</p>
+                </div>
+            </div>
+            
+            <div class="team-section">
+                <h3 class="section-title">Our Research Team</h3>
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVRmv1hLT55YUWqSddMm7aoh-UCtkVH0q06w&s" alt="Dr. James Wilson">
+                        <h4>Dr. James Wilson</h4>
+                        <p>Chief Scientific Officer</p>
+                        <div class="social-links">
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbI5tSHoIYt8skXesJCLSkEHnx8jDTShSFiCt82vym5Zk588wGzPjdy-FXQQPdyZbxTEk&usqp=CAU" alt="Dr. Maria Garcia">
+                        <h4>Dr. Maria Garcia</h4>
+                        <p>Head of Research</p>
+                        <div class="social-links">
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://media.licdn.com/dms/image/v2/C5603AQH3Fc6X188f7w/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517433701101?e=2147483647&v=beta&t=4bSR5d4vleshNcqbpl0NYxKf4WSGBtPBAN34wP-tgfM" alt="Dr. Robert Chen">
+                        <h4>Dr. Robert Chen</h4>
+                        <p>Lead Biochemist</p>
+                        <div class="social-links">
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtsPCK2dTknzIbyaNUjPE4HVN4GUYiW9g-fQ&s" alt="Dr. Lisa Anderson">
+                        <h4>Dr. Lisa Anderson</h4>
+                        <p>Clinical Research Director</p>
+                        <div class="social-links">
+                            <a href="#"><i class="bi bi-linkedin"></i></a>
+                            <a href="#"><i class="bi bi-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Premium Peptide Collection</h2>
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3Q2dacUsqllypjtmm0JojMdXbnP9F2comDg&s" alt="CJC-1295" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Growth Hormone</div>
+                            <h3 class="product-name">CJC-1295</h3>
+                            <p class="product-description">A synthetic peptide hormone that stimulates growth hormone release from the pituitary gland.</p>
+                            <div class="product-price">$89.99</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://alphaomegapeptide.com/wp-content/uploads/2025/06/ipamorelin-10mg.png" alt="Ipamorelin" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Growth Hormone</div>
+                            <h3 class="product-name">Ipamorelin</h3>
+                            <p class="product-description">A selective growth hormone secretagogue that stimulates the pituitary gland.</p>
+                            <div class="product-price">$79.99</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://m.media-amazon.com/images/I/61+8o0EPVSL._AC_SL1500_.jpg" alt="BPC-157" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Recovery</div>
+                            <h3 class="product-name">BPC-157</h3>
+                            <p class="product-description">A peptide that has been shown to accelerate healing of various tissues throughout the body.</p>
+                            <div class="product-price">$94.99</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://www.ubuy.com.jo/productimg/?image=aHR0cHM6Ly9pbWFnZXMtbmEuc3NsLWltYWdlcy1hbWF6b24uY29tL2ltYWdlcy9JLzcxZ3htU0ZtZldMLl9TUzQwMF8uanBn.jpg" alt="TB-500" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Recovery</div>
+                            <h3 class="product-name">TB-500</h3>
+                            <p class="product-description">A synthetic peptide that plays an important role in protection, regeneration, and remodeling of injured tissue.</p>
+                            <div class="product-price">$99.99</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://img500.exportersindia.com/product_images/bc-500/2018/8/4143284/mt-2-melanotan-2-10mg-1-vial-1534271729-4197179.jpeg" alt="Melanotan II" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Tanning</div>
+                            <h3 class="product-name">Melanotan II</h3>
+                            <p class="product-description">A synthetic peptide that stimulates melanogenesis, providing a deep, natural tan without excessive sun exposure.</p>
+                            <div class="product-price">$69.99</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <img src="https://houmanmd.com/wp-content/uploads/2022/12/PT-141-Vial.png" alt="PT-141" class="product-image">
+                        <div class="product-info">
+                            <div class="product-category">Libido</div>
+                            <h3 class="product-name">PT-141</h3>
+                            <p class="product-description">A peptide developed from the hormone Melanotan II that has been shown to increase sexual arousal in both men and women.</p>
+                            <div class="product-price">$109.99</div>
+                            <div class="product-actions">
+                                <button class="add-to-cart">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <button class="cta-button">Load More Products</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">"PurePeptide has been my go-to source for research peptides for over two years. The quality is consistently excellent, and their customer service is unmatched."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/person1/50/50.jpg" alt="Dr. Sarah Johnson" class="author-image">
+                            <div class="author-info">
+                                <h4>Dr. Sarah Johnson</h4>
+                                <p>Research Scientist</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">"As a long-time peptide researcher, I can confidently say that PurePeptide offers some of the highest quality products on the market. Their purity testing reports give me confidence in every purchase."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/person2/50/50.jpg" alt="Michael Chen" class="author-image">
+                            <div class="author-info">
+                                <h4>Michael Chen</h4>
+                                <p>Biochemistry Researcher</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="testimonial-card">
+                        <div class="rating">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                        </div>
+                        <p class="testimonial-text">"The affiliate program at PurePeptide is fantastic. Not only do I use their products for my research, but I've also earned significant commissions by recommending them to my colleagues."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/person3/50/50.jpg" alt="Emily Rodriguez" class="author-image">
+                            <div class="author-info">
+                                <h4>Emily Rodriguez</h4>
+                                <p>Medical Researcher</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    
+    <!-- Research Section -->
+    <section class="research-section">
+        <div class="container">
+            <h2 class="section-title">Research & Resources</h2>
+            
+            <div class="research-tabs">
+                <button class="research-tab active" data-tab="latest">Latest Studies</button>
+                <button class="research-tab" data-tab="peptide-guide">Peptide Guide</button>
+                <button class="research-tab" data-tab="applications">Applications</button>
+                <button class="research-tab" data-tab="safety">Safety & Protocols</button>
+            </div>
+            
+            <div class="research-content active" id="latest">
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/peptide-muscle-growth-study/300/200.jpg" alt="Muscle Growth Study" class="research-image">
+                    <div class="research-text">
+                        <h3>Breakthrough Study: CJC-1295 and Muscle Growth</h3>
+                        <p>Our latest research demonstrates significant improvements in lean muscle mass when combining CJC-1295 with proper resistance training protocols. The 12-week study showed a 15% increase in muscle protein synthesis compared to control groups.</p>
+                        <a href="#" class="read-more">Read Full Study <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/bpc-157-healing-research/300/200.jpg" alt="BPC-157 Healing Research" class="research-image">
+                    <div class="research-text">
+                        <h3>BPC-157 Accelerates Tissue Repair in Clinical Trials</h3>
+                        <p>Recent clinical trials have confirmed BPC-157's remarkable healing properties. Patients with tendon injuries showed 40% faster recovery times when treated with our proprietary BPC-157 formulation.</p>
+                        <a href="#" class="read-more">Read Full Study <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="research-content" id="peptide-guide">
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/peptide-synthesis-guide/300/200.jpg" alt="Peptide Synthesis Guide" class="research-image">
+                    <div class="research-text">
+                        <h3>Understanding Peptide Synthesis: A Comprehensive Guide</h3>
+                        <p>Learn about the intricate process of peptide synthesis, from solid-phase techniques to purification methods. This guide covers everything you need to know about how high-quality research peptides are produced.</p>
+                        <a href="#" class="read-more">Read Guide <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/peptide-stability-storage/300/200.jpg" alt="Peptide Storage" class="research-image">
+                    <div class="research-text">
+                        <h3>Proper Peptide Storage and Stability Protocols</h3>
+                        <p>Discover the best practices for storing peptide compounds to maintain their stability and efficacy. This guide covers temperature requirements, reconstitution procedures, and shelf-life expectations.</p>
+                        <a href="#" class="read-more">Read Guide <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="research-content" id="applications">
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/peptide-anti-aging-applications/300/200.jpg" alt="Anti-Aging Applications" class="research-image">
+                    <div class="research-text">
+                        <h3>Peptides in Anti-Aging Research: Current Applications</h3>
+                        <p>Explore how specific peptide compounds are revolutionizing anti-aging research. From collagen synthesis to cellular repair, discover the mechanisms behind these remarkable molecules.</p>
+                        <a href="#" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/peptide-cognitive-research/300/200.jpg" alt="Cognitive Research" class="research-image">
+                    <div class="research-text">
+                        <h3>Cognitive Enhancement: The Role of Nootropic Peptides</h3>
+                        <p>Investigate the emerging field of nootropic peptides and their potential applications in cognitive enhancement. This review covers current research on memory, focus, and neuroprotection.</p>
+                        <a href="#" class="read-more">Read More <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="research-content" id="safety">
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/peptide-safety-protocols/300/200.jpg" alt="Safety Protocols" class="research-image">
+                    <div class="research-text">
+                        <h3>Laboratory Safety Protocols for Peptide Research</h3>
+                        <p>Essential safety guidelines for handling peptide compounds in research settings. This comprehensive guide covers PPE requirements, handling procedures, and emergency protocols.</p>
+                        <a href="#" class="read-more">Read Guidelines <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="research-article">
+                    <img src="https://picsum.photos/seed/peptide-dosage-research/300/200.jpg" alt="Dosage Research" class="research-image">
+                    <div class="research-text">
+                        <h3>Dosage Protocols: Research-Based Guidelines</h3>
+                        <p>Review current research on optimal dosing protocols for various peptide compounds. This analysis includes efficacy data, safety profiles, and administration methods.</p>
+                        <a href="#" class="read-more">Read Guidelines <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="research-highlights">
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+                    <h4>50+ Published Studies</h4>
+                    <p>Our research has contributed to over 50 peer-reviewed publications in leading scientific journals.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+                    <h4>10,000+ Researchers</h4>
+                    <p>Trusted by thousands of research institutions and medical professionals worldwide.</p>
+                </div>
+                <div class="highlight-card">
+                    <div class="highlight-icon">
+                        <i class="bi bi-graph-up"></i>
+                    </div>
+                    <h4>99%+ Purity Guarantee</h4>
+                    <p>Every batch undergoes rigorous testing to ensure the highest purity standards in the industry.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Join Our Affiliate Program</h2>
+            <p class="cta-subtitle">Earn generous commissions by promoting our premium peptide products to your audience. Join thousands of affiliates already earning with PurePeptide.</p>
+            <button class="cta-button-large">Become an Affiliate Today</button>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="row">
+                <div class="col-lg-5">
+                    <div class="contact-info">
+                        <h3 class="mb-4">Contact Information</h3>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Address</h4>
+                                <p>123 Research Lane, Science Park, CA 94025</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Phone</h4>
+                                <p>1-800-PEPTIDE (737-8433)</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>support@purepeptide.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Business Hours</h4>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM PST</p>
+                                <p>Saturday - Sunday: Closed</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="contact-form">
+                        <h3 class="mb-4">Send Us a Message</h3>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" class="form-control" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" class="form-control" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-button">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">PP</div>
+                        <div>PurePeptide</div>
+                    </div>
+                    <p>Your trusted source for premium research peptides. All our products undergo rigorous testing to ensure purity and efficacy.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Products</a></li>
+                        <li><a href="#">Research</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Customer Service</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe to receive updates, access to exclusive deals, and more.</p>
+                    <form class="d-flex mt-3">
+                        <input type="email" class="form-control me-2" placeholder="Your email address">
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                 <p>Copyright&copy; 2025 PurePeptide. All Rights Reserved. | Developed by Zakir Hossain</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Filter functionality
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                // Remove active class from all tags in the same filter group
+                const filterGroup = this.parentElement;
+                filterGroup.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tag
+                this.classList.add('active');
+                
+                // In a real implementation, this would filter the products
+                console.log('Filter selected:', this.textContent);
+            });
+        });
+        
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                // In a real implementation, this would add the product to the cart
+                const productName = this.closest('.product-card').querySelector('.product-name').textContent;
+                
+                // Update cart count
+                const cartCount = document.querySelector('.cart-count');
+                const currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                
+                // Show success message
+                this.textContent = 'Added!';
+                setTimeout(() => {
+                    this.textContent = 'Add to Cart';
+                }, 2000);
+            });
+        });
+        
+        // Quick view functionality
+        document.querySelectorAll('.quick-view').forEach(button => {
+            button.addEventListener('click', function() {
+                // In a real implementation, this would open a quick view modal
+                const productName = this.closest('.product-card').querySelector('.product-name').textContent;
+                console.log('Quick view for:', productName);
+            });
+        });
+        
+        // Research tabs functionality
+        document.querySelectorAll('.research-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.research-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.research-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Contact form submission
+        document.querySelector('.contact-form form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real implementation, this would submit the form data to a server
+            const submitButton = this.querySelector('.submit-button');
+            submitButton.textContent = 'Sending...';
+            
+            setTimeout(() => {
+                submitButton.textContent = 'Message Sent!';
+                this.reset();
+                
+                setTimeout(() => {
+                    submitButton.textContent = 'Send Message';
+                }, 3000);
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
